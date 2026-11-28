@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+*{ margin: 0; padding: 0; box-sizing: border-box; }
+
+body{ font-family: "Jost", sans-serif; font-weight: 300; }
+
+:root{
+    --rouge-porsche : #B12B28;
+}
+
+header{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 100px;
+    padding: 0 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(rgba(0,0,0,.7), transparent);
+    z-index: 1000;
+}
+
+header img{
+    height: 75px;
+    width: auto;
+    margin-top: 20px;
+}
+
+nav{ display: flex; gap: 40px; }
+
+nav a{
+    position: relative;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: .85rem;
+    letter-spacing: .2em;
+}
+
+nav a::after{
+    content: "";
+    position: absolute;
+    left: 0; bottom: -6px;
+    width: 0; height: 1px;
+    background: var(--rouge-porsche);
+    transition: width .4s;
+}
+
+nav a:hover::after{ width: 100%; }
+
+.hero{
+    min-height: 100vh;
+    padding: 0 50px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+    background:
+        linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.1) 40%, rgba(0,0,0,.65)),
+        url("../img/911-turbo-930.jpg") center / cover no-repeat;
+}
+
+.hero h1{
+    font-size: clampclamp(2rem, 4vw, 4rem);
+    font-weight: 200;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+}
+
+.slogan{
+    margin: 10px 0 30px;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.85);
+}
+
+.btn{
+    align-self: flex-start;
+    padding: 16px 44px;
+    border: 1px solid rgba(255,255,255,.7);
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: .8rem;
+    letter-spacing: .25em;
+    transition: background .4s, border-color .4s;
+}
+
+.btn:hover{
+    background: var(--rouge-porsche);
+    border-color: var(--rouge-porsche);
+}
+
+.btn a{
+    color: black;
+    font-size: 15px;
+    text-decoration: none;
+    letter-spacing: .2em;
+}
+
+.modeles{
+    padding: 10rem 30px;
+    background: #0b0b0b;
+    color: #fff;
+}
+
+.modeles h2{
+    position: relative;
+    margin-bottom: 4rem;
+    padding-bottom: 24px;
+    font-weight: 200;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    text-transform: uppercase;
+    letter-spacing: .2em;
+}
+
+.modeles h2::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 80px;
+    height: 3px;
+    background: var(--rouge-porsche);
+}
+
+.modeles__grille{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    counter-reset: modele;
+}
+
+.carte{
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: #151515;
+    counter-increment: modele;
+}
+
+.carte img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s;
+}
+
+.carte:hover img{ transform: scale(1.06); }
+
+.carte__texte{
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 120px 40px 40px;
+    background: linear-gradient(transparent, rgba(0,0,0,.9) 60%);
+    text-shadow: 0 2px 12px rgba(0,0,0,.6);
+}
+
+.carte__tag{
+    display: block;
+    margin-bottom: 10px;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .3em;
+    color: var(--rouge-porsche);
+}
+
+.carte__tag::before{
+    content: "0" counter(modele) " — ";
+    color: rgba(255,255,255,.4);
+}
+
+.carte__texte h3{
+    font-weight: 300;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+
+.carte__texte p{
+    margin-top: 6px;
+    color: rgba(255,255,255,.7);
+}
+
+.carte a{
+    position: relative;
+    display: inline-block;
+    margin-top: 20px;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: .8rem;
+    letter-spacing: .25em;
+}
+
+.carte a::after{
+    content: "";
+    position: absolute;
+    left: 0; bottom: -6px;
+    width: 0; height: 1px;
+    background: var(--rouge-porsche);
+    transition: width .4s;
+}
+
+.carte a:hover::after{ width: 100%; }
+
+@media (max-width: 800px){
+    .modeles__grille{ grid-template-columns: 1fr; }
+    .carte{ aspect-ratio: 4 / 3; }
+    .carte__texte{ padding: 24px; }
+}
